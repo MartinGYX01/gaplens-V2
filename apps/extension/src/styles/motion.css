@@ -1,0 +1,468 @@
+/*
+  GapLens motion layer.
+  Two intensities, one vocabulary:
+  - Home: "the darkroom" — a single orchestrated film that lands in the hero specimen.
+  - Workspace: short, interruptible motion that shows where evidence came from and where it went.
+  Shared motifs: the slit (the gap opening), the lens (focus moving to a choice),
+  the beam (a connection between a conclusion and its source).
+*/
+:root {
+  --m-quick: 140ms;
+  --m-base: 240ms;
+  --m-arrive: 420ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-snap: cubic-bezier(0.3, 1.3, 0.4, 1);
+  --m-room: #0c1812;
+}
+
+/* ---------- Film overlay ---------- */
+.gl-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  cursor: default;
+  /* The very first paint, before WebGL draws: the same paper the film opens on. */
+  background: rgb(243 244 238 / calc(var(--gl-veil, 1) * 100%));
+}
+.gl-intro-stage { position: absolute; inset: 0; }
+.gl-intro-stage::before {
+  /* Poster frame while the renderer starts: a slit of marker light opening on paper. */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 22vh;
+  translate: -50% -50%;
+  border-radius: 2px;
+  background: var(--marker-deep);
+  box-shadow: 0 0 24px 4px rgb(216 240 106 / 55%);
+  animation: gl-poster 900ms var(--m-ease) both;
+}
+.gl-intro-stage[data-live]::before { display: none; }
+@keyframes gl-poster { from { scale: 1 0; opacity: 0; } }
+.gl-intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: clip-path;
+}
+.gl-intro-note,
+.gl-intro-skip {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 1;
+  font: 500 12px/1 var(--font-ui);
+  letter-spacing: 0.01em;
+  opacity: calc(var(--gl-veil, 1));
+}
+.gl-intro-note {
+  left: var(--gutter);
+  margin: 0;
+  color: rgb(220 226 214 / 72%);
+  mix-blend-mode: difference;
+}
+.gl-intro-skip {
+  right: var(--gutter);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px 0 16px;
+  overflow: hidden;
+  border: 1px solid rgb(216 240 106 / 35%);
+  border-radius: var(--r-pill);
+  background: rgb(12 24 18 / 55%);
+  color: #f3f4ee;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background var(--m-quick) var(--m-ease), border-color var(--m-quick) var(--m-ease);
+}
+.gl-intro-skip:hover { background: rgb(12 24 18 / 80%); border-color: var(--marker); }
+.gl-intro-skip:focus-visible { outline: 2px solid var(--marker); outline-offset: 3px; }
+.gl-intro-skip kbd {
+  padding: 3px 6px;
+  border: 1px solid rgb(243 244 238 / 28%);
+  border-radius: 5px;
+  font: 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: rgb(243 244 238 / 75%);
+}
+/* A hairline that fills with the film, instead of a countdown. */
+.gl-intro-skip i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--marker);
+  transform-origin: left;
+  transform: scaleX(var(--gl-progress, 0));
+}
+
+/* The title beat: the slit opens and the brand name forms on either side of it.
+   The anchor is a zero-size point at the centre of the screen, where the room's slit now sits. */
+.gl-intro-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  margin: 0;
+  pointer-events: none;
+  opacity: var(--gl-title, 0);
+  color: #f3f4ee;
+  font: 680 clamp(52px, 11vw, 144px) / 1 var(--font-ui);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.gl-intro-title::before {
+  content: "";
+  position: absolute;
+  left: -60vw;
+  top: -30vh;
+  width: 120vw;
+  height: 60vh;
+  background: radial-gradient(closest-side, rgb(9 19 14 / 78%), rgb(9 19 14 / 0%));
+}
+.gl-intro-title span {
+  position: absolute;
+  top: 0;
+  transform: translate(calc((1 - var(--gl-open, 0)) * var(--dir) * 0.3em), -54%);
+  filter: blur(calc((1 - var(--gl-open, 0)) * 6px));
+}
+/* A band of light passes outward through the letters from the slit as the word forms. */
+.gl-intro[data-variant="film"] .gl-intro-title span {
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+}
+.gl-intro[data-variant="film"] .gl-t-gap {
+  /* band travels right → left, away from the slit */
+  background-image: linear-gradient(90deg, #f3f4ee 0 38%, #ffffff 44%, #e9f99f 48%, #f3f4ee 56% 100%);
+  background-position: calc(var(--gl-open, 0) * 100%) 0;
+}
+.gl-intro[data-variant="film"] .gl-t-lens {
+  /* band travels left → right, away from the slit */
+  background-image: linear-gradient(90deg, #f3f4ee 0 38%, #ffffff 44%, #e9f99f 48%, #f3f4ee 56% 100%);
+  background-position: calc((1 - var(--gl-open, 0)) * 100%) 0;
+}
+.gl-intro[data-variant="film"] .gl-t-lens b { -webkit-text-fill-color: var(--marker); }
+.gl-t-gap { --dir: 1; right: calc(0.1em + var(--gl-open, 0) * 0.06em); }
+.gl-t-lens { --dir: -1; left: calc(0.13em + var(--gl-open, 0) * 0.06em); }
+.gl-intro-title i {
+  position: absolute;
+  left: -0.035em;
+  top: 0;
+  width: 0.07em;
+  height: 0.8em;
+  border-radius: 0.04em;
+  background: var(--marker);
+  box-shadow: 0 0 0.3em 0.04em rgb(216 240 106 / 75%), 0 0 1.2em rgb(216 240 106 / 35%);
+  transform: translateY(-58%) scaleY(calc(0.25 + var(--gl-open, 0) * 0.75));
+}
+.gl-intro-title b { color: var(--marker); font-weight: inherit; opacity: var(--gl-open, 0); }
+
+/* ---------- Hero specimen ---------- */
+.gl-specimen-stage {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--m-room);
+  isolation: isolate;
+}
+.gl-bench { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity 600ms var(--m-ease); }
+.gl-specimen-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: gl-still-in 600ms var(--m-ease) both;
+}
+@keyframes gl-still-in { from { opacity: 0; } }
+.gl-specimen-stage[data-ready] .gl-bench { opacity: 0; }
+.gl-specimen-stage::after {
+  /* A thin glass edge so the card reads as an object, not a picture. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 7%), inset 0 1px 0 rgb(255 255 255 / 10%);
+  pointer-events: none;
+}
+.gl-specimen .s-preview-stages { grid-template-columns: 1.15fr 0.9fr 1fr; text-align: left; }
+.gl-specimen .s-preview-stages span:nth-child(2) { text-align: center; }
+.gl-specimen .s-preview-stages span:nth-child(3) { text-align: right; }
+@media (max-width: 860px) { .gl-specimen-stage { aspect-ratio: 16 / 9; } }
+
+/* The slit from the film stays in the headline: a narrow mark of light after the first line. */
+.s-gap-mark {
+  display: inline-block;
+  width: 0.075em;
+  height: 0.74em;
+  margin-left: 0.14em;
+  border-radius: 0.04em;
+  vertical-align: -0.02em;
+  background: var(--marker-deep);
+  box-shadow: 0 0 0.35em rgb(196 224 68 / 55%);
+}
+
+/* ---------- Hero choreography (only while the film hands over) ---------- */
+html[data-intro="film"]:not([data-intro-stage]) :is(
+  .s-header, .s-preview-note, .s-hero-copy > *, .s-input-section, .gl-specimen figcaption, .gl-specimen .s-preview-stages
+) { opacity: 0; }
+html[data-intro="film"]:not([data-intro-stage]) .s-hero h1 .s-hero-line { opacity: 0; }
+
+html[data-intro-stage] :is(.s-header, .s-preview-note) { animation: gl-fade 700ms var(--m-ease) both; animation-delay: calc(var(--gl-pace) * 300ms); }
+html[data-intro-stage] .s-hero-eyebrow { animation: gl-fade 600ms var(--m-ease) both; }
+html[data-intro-stage] .s-hero h1 .s-hero-line { animation: gl-slit 760ms var(--m-ease) both; animation-delay: calc(var(--gl-pace) * 60ms); }
+html[data-intro-stage] .s-hero h1 .s-hero-line + .s-hero-line { animation-delay: calc(var(--gl-pace) * 150ms); }
+html[data-intro-stage] .s-gap-mark { animation: gl-mark 320ms var(--m-ease) both; animation-delay: calc(var(--gl-pace) * 760ms); }
+html[data-intro-stage] .s-hero-description { animation: gl-rise 700ms var(--m-ease) both; animation-delay: calc(var(--gl-pace) * 240ms); }
+html[data-intro-stage] .s-workflow-choices { animation: gl-rise 700ms var(--m-ease) both; animation-delay: calc(var(--gl-pace) * 330ms); }
+html[data-intro-stage] :is(.s-hero-actions, .s-hero-real-example) { animation: gl-rise 700ms var(--m-ease) both; animation-delay: calc(var(--gl-pace) * 430ms); }
+html[data-intro-stage] .s-input-section { animation: gl-enter-side 800ms var(--m-ease) both; animation-delay: calc(var(--gl-pace) * 200ms); }
+html[data-intro-stage] :is(.gl-specimen figcaption, .gl-specimen .s-preview-stages) { animation: gl-fade 600ms var(--m-ease) both; animation-delay: calc(var(--gl-pace) * 520ms); }
+html[data-intro-stage="reveal"] { --gl-pace: 1; }
+html[data-intro-stage="reveal-fast"] { --gl-pace: 0.35; }
+
+@keyframes gl-fade { from { opacity: 0; } }
+@keyframes gl-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes gl-enter-side { from { opacity: 0; transform: translateX(18px); } }
+/* Text arrives through a horizontal gap that opens, like light through the slit. */
+@keyframes gl-slit {
+  from { opacity: 0; clip-path: inset(46% -4% 46% -4%); transform: translateY(0.06em); }
+  40% { opacity: 1; }
+  to { clip-path: inset(-12% -4% -22% -4%); }
+}
+@keyframes gl-mark { from { opacity: 0; box-shadow: 0 0 1.4em 0.2em rgb(216 240 106 / 90%); } }
+
+.s-footer-replay {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--graphite);
+  font-size: var(--t-xs);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+}
+.s-footer-replay:hover { color: var(--ink); }
+
+@media (max-width: 560px) {
+  .gl-intro-note { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 52px); right: var(--gutter); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-intro:not([data-variant="light"]) { display: none; }
+  .s-gap-mark { box-shadow: none; }
+}
+@media print {
+  .gl-intro, .s-footer-replay { display: none !important; }
+  .gl-specimen-stage { break-inside: avoid; }
+  html[data-intro] :is(.s-header, .s-preview-note, .s-hero-copy > *, .s-input-section, .s-hero-line, .gl-specimen figcaption, .gl-specimen .s-preview-stages) {
+    opacity: 1 !important; animation: none !important; clip-path: none !important; transform: none !important;
+  }
+}
+
+/* ======================= Workspace motion ======================= */
+
+/* Choosing a research path: the forest fill flows from the old choice into the new one,
+   through the gap between the cards, instead of two cards swapping colours. */
+.s-workflow-card { position: relative; isolation: isolate; background: var(--sheet); transition: color var(--m-base) var(--m-ease), border-color var(--m-base) var(--m-ease); }
+.s-workflow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--forest);
+  clip-path: circle(0% at 100% 50%);
+  transition: clip-path 460ms var(--m-ease);
+}
+.s-workflow-card + .s-workflow-card::before { clip-path: circle(0% at 0% 50%); }
+.s-workflow-card[aria-pressed="true"] { background: var(--sheet); }
+.s-workflow-card[aria-pressed="true"]::before { clip-path: circle(150% at 100% 50%); }
+.s-workflow-card + .s-workflow-card[aria-pressed="true"]::before { clip-path: circle(150% at 0% 50%); }
+.s-workflow-card small { transition: color var(--m-base) var(--m-ease), border-color var(--m-base) var(--m-ease); }
+
+/* Task picker: one thumb that slides, so the eye follows the change of mode. */
+.s-task-picker { position: relative; isolation: isolate; }
+.s-task-picker::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 4px);
+  border-radius: var(--r-pill);
+  background: var(--sheet);
+  box-shadow: 0 1px 2px rgb(20 32 25 / 12%), 0 0 0 1px rgb(20 32 25 / 6%);
+  transition: transform 320ms var(--m-ease-snap);
+}
+.s-task-picker:has(button:nth-child(2)[aria-pressed="true"])::before { transform: translateX(calc(100% + 2px)); }
+.s-task-picker:has(button[aria-pressed="true"]) button[aria-pressed="true"] { background: transparent; box-shadow: none; }
+.s-task-picker button { transition: color var(--m-base) var(--m-ease); }
+
+/* The intake sheet re-focuses when the path changes: a marker hairline passes once. */
+.s-input-section { position: relative; }
+.s-input-section::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--marker-deep);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.studio:has(.s-workflow-card:first-child[aria-pressed="true"]) .s-input-section::after { animation: gl-refocus-a 640ms var(--m-ease); }
+.studio:has(.s-workflow-card:last-child[aria-pressed="true"]) .s-input-section::after { animation: gl-refocus-b 640ms var(--m-ease); }
+@keyframes gl-refocus-a { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes gl-refocus-b { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+
+/* A report opens like the gap opening: an aperture from a horizontal slit. */
+/* backwards only: no clip-path remains afterwards, so full-bleed rails and print are unaffected. */
+.s-study, .s-product-workbench { animation: gl-aperture 520ms var(--m-ease) backwards; }
+@keyframes gl-aperture {
+  from { opacity: 0; clip-path: inset(0 0 calc(100% - 140px) 0); transform: translateY(8px); }
+  35% { opacity: 1; }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Jumping through the outline: the section you land on is marked, then the mark fades. */
+/* Landing offset below the sticky header + rail comes from html { scroll-padding-top } in base.css. */
+[data-arrive] { animation: gl-arrive 1.1s var(--m-ease); }
+@keyframes gl-arrive {
+  from { box-shadow: inset 3px 0 0 var(--marker-deep), inset 0 0 0 9999px rgb(238 248 196 / 45%); }
+  to { box-shadow: inset 3px 0 0 transparent, inset 0 0 0 9999px rgb(238 248 196 / 0%); }
+}
+
+/* Reading progress runs on the compositor. */
+.s-report-progress > span { transform-origin: left; transition: transform 120ms linear; }
+
+/* A cited comment opens from where you asked for it. */
+.s-dialog.is-quote[open] { animation-name: gl-quote-in; animation-duration: 300ms; }
+@keyframes gl-quote-in {
+  from { opacity: 0; transform: translate(var(--from-x, 0px), var(--from-y, 10px)) scale(0.92); }
+}
+/* …and when it closes, the place you return to is marked once. */
+.gl-returned { animation: gl-returned 900ms var(--m-ease); }
+@keyframes gl-returned { from { box-shadow: 0 0 0 3px var(--pencil-wash), 0 0 0 4px var(--pencil); } }
+
+/* Waiting for comments: a lens sweeping across lines, instead of a generic spinner. */
+.s-progress-ring {
+  position: relative;
+  width: 34px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  animation: none;
+  background:
+    linear-gradient(var(--marker) 0 0) 0 4px / 100% 2px no-repeat,
+    linear-gradient(rgb(255 255 255 / 30%) 0 0) 0 10px / 80% 2px no-repeat,
+    linear-gradient(rgb(255 255 255 / 30%) 0 0) 0 16px / 90% 2px no-repeat;
+}
+.s-progress-ring::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--marker);
+  border-radius: 50%;
+  background: rgb(216 240 106 / 14%);
+  animation: gl-scan 1.4s var(--m-ease) infinite alternate;
+}
+@keyframes gl-scan { from { transform: translateX(-4px); } to { transform: translateX(20px); } }
+
+/* Notices arrive; errors hold still and draw their rule (no shaking). */
+:is(.s-notice, .s-error) { animation: gl-note 240ms var(--m-ease) both; }
+@keyframes gl-note { from { opacity: 0; transform: translateY(-4px); } }
+
+@media (max-width: 480px) {
+  .s-workflow-card::before, .s-workflow-card + .s-workflow-card::before { transition-duration: 0ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-workflow-card::before, .s-task-picker::before { transition: none; }
+  .s-study, .s-product-workbench, [data-arrive], .gl-returned, .s-input-section::after, :is(.s-notice, .s-error) { animation: none !important; }
+  .s-progress-ring::after { animation: none; transform: translateX(8px); }
+}
+@media print {
+  .s-study, .s-product-workbench, [data-arrive] { animation: none !important; clip-path: none !important; transform: none !important; opacity: 1 !important; }
+  .s-workflow-card::before { transition: none; }
+}
+
+/* ---------- The CSS version of the film (no WebGL2 / data saver / late renderer) ----------
+   Same story, two layers: a beam travels into a slit of light, the wordmark forms around the
+   slit, the room lifts away and the slit stays behind as the headline mark. */
+.gl-intro[data-variant="light"] { background: var(--m-room); transition: opacity 600ms var(--m-ease); }
+.gl-intro[data-variant="light"][data-leaving] { opacity: 0; }
+.gl-intro[data-variant="light"] .gl-intro-stage::before {
+  /* the slit */
+  height: 0.8em;
+  width: 0.07em;
+  font: 680 clamp(52px, 11vw, 144px) / 1 var(--font-ui);
+  translate: -50% -58%;
+  background: var(--marker);
+  animation: gl-l-slit 900ms var(--m-ease) 450ms both;
+}
+.gl-intro[data-variant="light"] .gl-intro-stage::after {
+  /* the beam, arriving from the left */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 50%;
+  height: 2px;
+  translate: 0 -0.07em;
+  font: 680 clamp(52px, 11vw, 144px) / 1 var(--font-ui);
+  background: linear-gradient(90deg, transparent, rgb(216 240 106 / 70%));
+  box-shadow: 0 0 18px 2px rgb(216 240 106 / 35%);
+  transform-origin: left;
+  animation: gl-l-beam 700ms cubic-bezier(0.5, 0, 0.2, 1) both, gl-l-fade 500ms ease 1500ms forwards;
+}
+.gl-intro[data-variant="light"] .gl-intro-title { opacity: 1; animation: gl-l-title 2.8s var(--m-ease) both; }
+.gl-intro[data-variant="light"] .gl-intro-title span { animation: gl-l-open 900ms var(--m-ease) 700ms both; }
+.gl-intro[data-variant="light"] .gl-intro-title i { display: none; }
+.gl-intro[data-variant="light"] .gl-intro-title b { opacity: 1; animation: gl-l-fade-in 400ms ease 1300ms both; }
+.gl-intro[data-variant="light"] .gl-intro-skip i { animation: gl-l-progress 2.8s linear both; }
+@keyframes gl-l-beam { from { transform: scaleX(0); } }
+@keyframes gl-l-slit { from { scale: 1 0; opacity: 0; box-shadow: 0 0 0 transparent; } to { box-shadow: 0 0 0.3em 0.04em rgb(216 240 106 / 75%), 0 0 1.2em rgb(216 240 106 / 35%); } }
+@keyframes gl-l-title { 0%, 22% { opacity: 0; } 34%, 78% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes gl-l-open { from { transform: translate(calc(var(--dir) * -0.25em), -54%); filter: blur(6px); opacity: 0; } to { transform: translate(0, -54%); filter: blur(0); opacity: 1; } }
+@keyframes gl-l-fade { to { opacity: 0; } }
+@keyframes gl-l-fade-in { from { opacity: 0; } }
+@keyframes gl-l-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Reduce Motion: the same moment as fades only — no beam travel, no blur, no sliding letters.
+   These selectors outrank the global "animation-duration: 1ms" rule in base.css. */
+@media (prefers-reduced-motion: reduce) {
+  .gl-intro[data-variant="light"] .gl-intro-stage::after { display: none; }
+  .gl-intro[data-variant="light"] .gl-intro-stage::before {
+    animation: gl-l-calm-in 700ms ease 300ms both !important;
+  }
+  .gl-intro[data-variant="light"] .gl-intro-title {
+    animation: gl-l-title 2.8s ease both !important;
+  }
+  .gl-intro[data-variant="light"] .gl-intro-title span {
+    animation: gl-l-calm-text 700ms ease 600ms both !important;
+    filter: none !important;
+  }
+  .gl-intro[data-variant="light"] .gl-intro-title b { animation: gl-l-fade-in 400ms ease 1100ms both !important; }
+  .gl-intro[data-variant="light"] .gl-intro-skip i { animation: gl-l-progress 2.8s linear both !important; }
+  .gl-intro[data-variant="light"] { transition: opacity 600ms ease !important; }
+}
+@keyframes gl-l-calm-in { from { opacity: 0; } to { opacity: 1; box-shadow: 0 0 0.3em 0.04em rgb(216 240 106 / 75%), 0 0 1.2em rgb(216 240 106 / 35%); } }
+@keyframes gl-l-calm-text { from { opacity: 0; transform: translate(0, -54%); } to { opacity: 1; transform: translate(0, -54%); } }

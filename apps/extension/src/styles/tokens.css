@@ -1,0 +1,85 @@
+/*
+  GapLens design system — "the editor's pass".
+  Comments are marginalia; GapLens is the editor going over them.
+  - Audience voice (original comments, quotes) is set in a reading serif.
+  - Product voice (UI, findings, actions) is set in a grotesk.
+  - Marker yellow-green is reserved for what repeats and for the next action.
+  - Pencil blue marks citations, links and focus.
+  One stylesheet family replaces the historic layered overrides
+  (social-studio / competition-v3 / workspace-v4 / clarity / creator-workbench).
+*/
+:root {
+  /* Surfaces */
+  --paper: #f3f4ee;
+  --sheet: #fcfcf8;
+  --sheet-sunk: #eceee6;
+  --ink: #142019;
+  --ink-2: #2b3a31;
+  --graphite: #59645c;
+  --quiet: #7c867e;
+  --rule: #d9ded4;
+  --rule-strong: #b9c1b5;
+  --forest: #1d3528;
+  --forest-2: #284636;
+  /* Text and icons that sit on a forest surface (kept light in both themes). */
+  --on-forest: #fcfcf8;
+
+  /* Signals */
+  --marker: #d8f06a;
+  --marker-deep: #c4e044;
+  --marker-wash: #eef8c4;
+  --pencil: #2742b8;
+  --pencil-wash: #e8ecfb;
+  --alert: #a3341f;
+  --alert-wash: #fbece7;
+  --amber: #8a5a00;
+  --amber-wash: #fbf1d9;
+  --ok: #2d6a3e;
+
+  /* Type */
+  --font-ui: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-voice: "Newsreader Variable", "Newsreader", Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif;
+  --t-2xs: 11.5px;
+  --t-xs: 12.5px;
+  --t-s: 14px;
+  --t-m: 16px;
+  --t-l: 18px;
+  --t-xl: 22px;
+  --t-2xl: clamp(26px, 2.4vw + 12px, 34px);
+  --t-3xl: clamp(32px, 3.4vw + 14px, 52px);
+  --t-hero: clamp(50px, 8.2vw, 124px);
+
+  /* Space (4px base, editorial jumps) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1240px;
+  --read: 68ch;
+  --header-h: 64px;
+
+  /* Shape — radius follows hierarchy, not one value for everything */
+  --r-control: 10px;
+  --r-sheet: 18px;
+  --r-pill: 999px;
+
+  /* Depth: only floating things cast shadow */
+  --lift: 0 1px 0 rgb(20 32 25 / 4%), 0 18px 40px -22px rgb(20 32 25 / 28%);
+  --lift-strong: 0 2px 0 rgb(20 32 25 / 5%), 0 40px 90px -40px rgb(20 32 25 / 45%);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --fast: 140ms;
+  --med: 260ms;
+  --slow: 620ms;
+
+  color-scheme: light;
+}

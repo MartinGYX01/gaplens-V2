@@ -1,0 +1,280 @@
+/* Joint analysis: video transcript × audience comments. Uses the shared tokens, so light and Darkroom both apply. */
+.j-panel {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0 0 var(--s-6);
+  padding: clamp(20px, 2.6vw, 32px);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sheet);
+  background: var(--sheet);
+  box-shadow: var(--lift);
+}
+.j-head h3 {
+  margin-top: var(--s-1);
+  font-size: var(--t-xl);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.j-scope-line {
+  margin-top: var(--s-2);
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--amber-wash);
+  color: var(--amber);
+  font-size: var(--t-xs);
+}
+.j-materials {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--sheet-sunk);
+}
+.j-material {
+  font-size: var(--t-s);
+  color: var(--graphite);
+}
+.j-material b {
+  margin-right: 6px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.j-material.is-missing b {
+  color: var(--alert);
+}
+.j-link {
+  margin-left: var(--s-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pencil);
+  font: inherit;
+  font-size: var(--t-s);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.j-intake {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+.j-intake-row,
+.j-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+.j-file {
+  position: relative;
+  cursor: pointer;
+}
+.j-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.j-paste {
+  display: grid;
+  gap: 6px;
+  font-size: var(--t-s);
+  color: var(--graphite);
+}
+.j-paste textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-control);
+  background: var(--sheet);
+  color: var(--ink);
+  font: var(--t-s) / 1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.j-check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: var(--t-s);
+  color: var(--ink-2);
+}
+.j-note,
+.j-meta,
+.j-checks {
+  flex-basis: 100%;
+  font-size: var(--t-xs);
+  color: var(--graphite);
+}
+.j-error {
+  flex-basis: 100%;
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  background: var(--alert-wash);
+  color: var(--alert);
+  font-size: var(--t-s);
+}
+.j-result {
+  display: grid;
+  gap: var(--s-4);
+}
+.j-section {
+  margin-top: var(--s-2);
+  font-size: var(--t-l);
+  color: var(--ink);
+}
+.j-findings,
+.j-actions {
+  display: grid;
+  gap: var(--s-3);
+}
+.j-actions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.j-finding,
+.j-action {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--marker-deep);
+  border-radius: var(--r-control);
+  background: var(--sheet);
+}
+.j-finding.is-unaddressed {
+  border-left-color: var(--pencil);
+}
+.j-finding.is-needs_depth {
+  border-left-color: var(--amber);
+}
+.j-kind {
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.j-kind span {
+  margin-right: 6px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.j-finding h4,
+.j-empty h4 {
+  font-size: var(--t-l);
+  color: var(--ink);
+}
+.j-problem {
+  color: var(--ink-2);
+}
+.j-evidence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--s-3);
+}
+.j-label {
+  margin-bottom: 4px;
+  font-size: var(--t-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.j-quote {
+  margin: 0 0 var(--s-2);
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  background: var(--sheet-sunk);
+}
+.j-quote p {
+  font-family: var(--font-voice);
+  font-size: var(--t-m);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.j-quote footer,
+.j-quote footer a {
+  margin-top: 4px;
+  font-size: var(--t-2xs);
+  color: var(--pencil);
+}
+.j-none,
+.j-scope,
+.j-limits {
+  font-size: var(--t-xs);
+  color: var(--graphite);
+}
+.j-limits b {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.j-action dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 12px;
+  font-size: var(--t-s);
+}
+.j-action dt {
+  color: var(--quiet);
+}
+.j-action dd {
+  margin: 0;
+  color: var(--ink);
+}
+.j-action .s-secondary {
+  justify-self: start;
+}
+.j-empty {
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--sheet-sunk);
+}
+/* Comparison */
+.j-compare-sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--s-3);
+}
+.j-side {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-control);
+  background: var(--sheet);
+}
+.j-side h4 {
+  font-size: var(--t-m);
+  color: var(--ink);
+}
+.j-side.is-failed {
+  border-color: var(--alert);
+}
+.j-pair {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--sheet-sunk);
+}
+.j-pair h5 {
+  font-size: var(--t-m);
+  color: var(--ink);
+}
+.j-pair p {
+  font-size: var(--t-s);
+  color: var(--ink-2);
+}
+@media (max-width: 640px) {
+  .j-action dl {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .j-run,
+  .j-intake,
+  .j-action .s-secondary {
+    display: none;
+  }
+}
+.j-intake > .s-primary {
+  justify-self: start;
+}

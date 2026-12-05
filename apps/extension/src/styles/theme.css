@@ -1,0 +1,189 @@
+/*
+  GapLens · Darkroom theme.
+  The dark theme is the room the intro takes place in: green-black layers lit from above,
+  paper that glows faintly, and marker light used as a light source rather than a fill.
+  Tokens switch for an explicit choice (html[data-theme="dark"]) or, when the choice is
+  "system", for prefers-color-scheme: dark. Print always uses the light paper.
+*/
+/* data-resolved-theme is written by motion/theme.ts for both an explicit choice and "system". */
+@media screen {
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"])[data-resolved-theme="dark"] {
+    --paper: #080e0b;
+    --sheet: #0f1813;
+    --sheet-sunk: #0b130f;
+    --sheet-raised: #142019;
+    --ink: #e9efe6;
+    --ink-2: #c8d2c6;
+    --graphite: #98a69b;
+    --quiet: #6c7a70;
+    --rule: #1e2a24;
+    --rule-strong: #2e3d34;
+    --forest: #16301f;
+    --forest-2: #1f4029;
+    --on-forest: #eef4ea;
+    --marker: #d8f06a;
+    --marker-deep: #c4e044;
+    --marker-wash: rgb(216 240 106 / 10%);
+    --pencil: #9fb0ff;
+    --pencil-wash: rgb(159 176 255 / 12%);
+    --alert: #ff8f76;
+    --alert-wash: rgb(255 143 118 / 10%);
+    --amber: #efc266;
+    --amber-wash: rgb(239 194 102 / 10%);
+    --ok: #86d995;
+    --lift: 0 1px 0 rgb(255 255 255 / 3%) inset, 0 22px 44px -26px rgb(0 0 0 / 85%);
+    --lift-strong: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 40px 90px -40px rgb(0 0 0 / 95%);
+    --glass: rgb(8 14 11 / 84%);
+    --hairline-light: rgb(255 255 255 / 5%);
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Atmosphere: an aurora from the lens and a whisper of film grain ---------- */
+@media screen {
+  /* Painted as page background layers, not fixed blended overlays: a fixed blend layer made
+     sticky bars show content through them and cost GPU time on phones. */
+  :root[data-resolved-theme="dark"] body {
+    background-color: var(--paper);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(60vw 42vh at 12% -6%, rgb(216 240 106 / 9%), transparent 70%),
+      radial-gradient(50vw 40vh at 96% 4%, rgb(159 176 255 / 7%), transparent 70%);
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-attachment: scroll;
+  }
+
+  /* ---------- Surfaces ---------- */
+  :root[data-resolved-theme="dark"] .s-header {
+    background: var(--glass);
+    border-bottom-color: var(--hairline-light);
+  }
+  :root[data-resolved-theme="dark"] .s-report-rail::before {
+    background: rgb(8 14 11 / 97%);
+    border-top-color: var(--rule-strong);
+  }
+  :root[data-resolved-theme="dark"] .s-dialog-header { background: rgb(8 14 11 / 90%); }
+  :root[data-resolved-theme="dark"] :is(.s-input-section, .s-workflow-card, .s-case, .s-example, .s-evidence, .s-dialog.is-quote, .k-decision, .v-report > section, .cw-workbench, .product-advice) {
+    box-shadow: inset 0 1px 0 var(--hairline-light);
+  }
+  :root[data-resolved-theme="dark"] .s-input-section { background: linear-gradient(180deg, var(--sheet-raised), var(--sheet)); }
+  :root[data-resolved-theme="dark"] .s-dialog { border-color: var(--rule-strong); }
+  :root[data-resolved-theme="dark"] .s-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+  :root[data-resolved-theme="dark"] .s-link-field { background: var(--sheet-sunk); }
+  :root[data-resolved-theme="dark"] select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%2398a69b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  :root[data-resolved-theme="dark"] .evidence-overlay { background: rgb(0 0 0 / 60%); }
+
+  /* Forest panels lift off the darker page with a hairline of marker light. */
+  :root[data-resolved-theme="dark"] :is(.s-youtube-captured, .s-model-section, .s-preview-note, .s-case-versus) {
+    box-shadow: inset 0 0 0 1px rgb(216 240 106 / 10%), inset 0 1px 0 rgb(255 255 255 / 6%);
+  }
+  :root[data-resolved-theme="dark"] .s-workflow-card[aria-pressed="true"] { border-color: rgb(216 240 106 / 28%); }
+  :root[data-resolved-theme="dark"] .s-workflow-card[aria-pressed="true"]::before {
+    background: radial-gradient(120% 140% at 100% 0%, #234530, var(--forest) 60%);
+  }
+
+  /* Loading banner stays a dark instrument, not an inverted chip. */
+  :root[data-resolved-theme="dark"] .s-progress { background: var(--forest); color: var(--on-forest); box-shadow: inset 0 0 0 1px rgb(216 240 106 / 14%); }
+  :root[data-resolved-theme="dark"] .s-progress p { color: #a9bdab; }
+  :root[data-resolved-theme="dark"] .s-progress button { color: var(--on-forest); }
+
+  /* Status notes keep their meaning with tinted glass instead of pale washes. */
+  :root[data-resolved-theme="dark"] .upload-error { border-color: rgb(255 143 118 / 30%); }
+  :root[data-resolved-theme="dark"] .v-inline-message { border-color: rgb(216 240 106 / 22%); }
+  :root[data-resolved-theme="dark"] :is(.k-stale, .s-access-note) { border-color: rgb(239 194 102 / 28%); color: #ecd6a3; }
+  :root[data-resolved-theme="dark"] .s-access-recovery { border-color: rgb(239 194 102 / 28%); background: var(--amber-wash); }
+  :root[data-resolved-theme="dark"] .s-access-recovery p { color: #e7d6ad; }
+  :root[data-resolved-theme="dark"] .s-access-recovery .s-access-reason { border-left-color: rgb(239 194 102 / 50%); }
+  :root[data-resolved-theme="dark"] .s-access-recovery > div > button { border-color: rgb(239 194 102 / 35%); color: #f3e3bd; }
+  :root[data-resolved-theme="dark"] .s-study-status.sample {
+    border-color: rgb(239 194 102 / 45%);
+    color: var(--amber);
+    background: repeating-linear-gradient(-45deg, rgb(239 194 102 / 12%) 0 6px, rgb(239 194 102 / 5%) 6px 12px);
+  }
+  :root[data-resolved-theme="dark"] :is(.s-connected, .ai-chip.is-ok, .cw-state.covered) { background: rgb(134 217 149 / 12%); }
+  :root[data-resolved-theme="dark"] .ai-connection[data-status="failed"] { background: var(--alert-wash); }
+  :root[data-resolved-theme="dark"] :is(.s-citation > summary, .s-citation-more > summary) { border-color: rgb(159 176 255 / 25%); }
+
+  /* Light sources: marker controls glow when you reach for them. */
+  :root[data-resolved-theme="dark"] .s-primary { color: #0b130f; }
+  :root[data-resolved-theme="dark"] .s-primary:hover:not(:disabled) {
+    box-shadow: 0 0 0 1px rgb(216 240 106 / 60%), 0 10px 34px -12px rgb(216 240 106 / 55%);
+  }
+  :root[data-resolved-theme="dark"] .s-gap-mark { box-shadow: 0 0 0.5em 0.04em rgb(216 240 106 / 65%), 0 0 1.4em rgb(216 240 106 / 25%); }
+  :root[data-resolved-theme="dark"] .gl-specimen-stage { box-shadow: 0 0 0 1px rgb(216 240 106 / 10%), 0 30px 80px -40px rgb(216 240 106 / 18%); }
+  :root[data-resolved-theme="dark"] [data-arrive] { animation-name: gl-arrive-dark; }
+  @keyframes gl-arrive-dark {
+    from { box-shadow: inset 3px 0 0 var(--marker), inset 0 0 0 9999px rgb(216 240 106 / 7%); }
+    to { box-shadow: inset 3px 0 0 transparent, inset 0 0 0 9999px rgb(216 240 106 / 0%); }
+  }
+  /* The film's first frame matches the room when the page is already dark. */
+  :root[data-resolved-theme="dark"] .gl-intro { background: rgb(8 14 11 / calc(var(--gl-veil, 1) * 100%)); }
+}
+
+/* ---------- Generated from an audit of every rule that paints marker or uses forest as text ----------
+   Solid marker surfaces keep dark text; highlighter bands become translucent light under light text. */
+@media screen {
+  :root[data-resolved-theme="dark"] :is(
+    .s-primary, .s-primary:hover, .s-platform-picker > button[aria-pressed="true"] .s-platform-symbol,
+    .s-youtube-captured button, .s-youtube-captured button:hover, .s-report-nav a[aria-current="location"] > span,
+    .s-pdf-export .s-pdf-button, .cw-heading > a span, .s-ai-recommendation details[open] .s-recommendation-number
+  ) { color: #0b130f; }
+  :root[data-resolved-theme="dark"] ::selection { background: var(--marker); color: #0b130f; }
+  :root[data-resolved-theme="dark"] :is(mark, .s-specimen li q, .s-report-intro p strong, .cw-brief-metric strong) {
+    color: var(--ink);
+    background: linear-gradient(transparent 58%, rgb(216 240 106 / 30%) 58%, rgb(216 240 106 / 30%) 94%, transparent 94%);
+  }
+  :root[data-resolved-theme="dark"] :is(.s-pipeline .is-complete, .product-advice-kind) { color: var(--marker); }
+  :root[data-resolved-theme="dark"] .studio-illustration { color: #3f6a50; }
+  /* The "+" chip inside the header action stays a dark lens on the marker button. */
+  :root[data-resolved-theme="dark"] .s-header .s-new-video > span[aria-hidden] { background: #0b130f; color: var(--marker); }
+  :root[data-resolved-theme="dark"] .s-task-picker::before { background: var(--sheet-raised); box-shadow: 0 0 0 1px var(--rule-strong), inset 0 1px 0 var(--hairline-light); }
+}
+
+/* ---------- Theme control ---------- */
+.s-theme {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  background: var(--sheet-sunk);
+}
+.s-theme button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--graphite);
+  transition: color var(--m-quick, 140ms) ease, background-color var(--m-quick, 140ms) ease;
+}
+.s-theme button:hover { color: var(--ink); }
+.s-theme button[aria-checked="true"] { background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px var(--rule-strong); }
+:root[data-resolved-theme="dark"] .s-theme button[aria-checked="true"] { color: var(--marker); box-shadow: 0 0 0 1px rgb(216 240 106 / 30%), 0 0 14px -4px rgb(216 240 106 / 60%); }
+
+/* ---------- Switching: the new theme appears through a lens opening from the toggle ---------- */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root[data-theme-switch] ::view-transition-new(root) {
+  animation: gl-lens-open 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes gl-lens-open {
+  from { clip-path: circle(0 at var(--lens-x) var(--lens-y)); filter: brightness(1.35) saturate(1.2); }
+  60% { filter: none; }
+  to { clip-path: circle(var(--lens-r) at var(--lens-x) var(--lens-y)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-switch] ::view-transition-new(root) { animation: none; }
+}
+@media print {
+  .s-theme { display: none !important; }
+  .studio::before, .studio::after { display: none !important; }
+}

@@ -1,0 +1,68 @@
+/*
+  Detail pass — the small things that make the page feel finished.
+  Guided by a critique of "template tells": no tracked all-caps eyebrow, no decorative
+  numbering on choices that are not a sequence, no monospace for ordinary labels.
+*/
+
+/* Type that sets well everywhere. */
+p, li, figcaption, blockquote { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+a { text-underline-offset: 0.18em; text-decoration-thickness: from-font; }
+:is(.s-pipeline, .s-study-count, .s-case-stats, .s-example-tally, .v-count, .k-evidence-meter) { font-variant-numeric: tabular-nums; }
+html { scrollbar-color: var(--rule-strong) transparent; }
+
+/* The headline is sized to its own column, so its longest line can never wrap (desktop). */
+@media (min-width: 861px) {
+  .s-hero { container-type: inline-size; }
+  .s-hero h1 { font-size: clamp(46px, 10.3cqi, 78px); letter-spacing: -0.045em; line-height: 0.98; }
+  html[lang="zh-CN"] .s-hero h1 { font-size: clamp(42px, 9.2cqi, 72px); letter-spacing: -0.01em; line-height: 1.08; }
+  .s-hero-description { max-width: 46ch; font-size: var(--t-l); line-height: 1.55; }
+}
+
+/* Eyebrow: sentence case with a small lens instead of a tracked all-caps label. */
+.s-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--t-s);
+  font-weight: 560;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.s-hero-eyebrow::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 80%) 0 18%, transparent 40%), var(--pencil-wash);
+}
+
+/* Two paths are a choice, not a sequence: keep the arrow, drop the 01 / 02. */
+.s-workflow-number { font-size: 0; justify-content: flex-end; opacity: 1; }
+.s-workflow-number > span { font: 600 15px/1 var(--font-ui); opacity: 0.55; transition: transform var(--m-base) var(--m-ease), opacity var(--m-base); }
+@media (hover: hover) {
+  .s-workflow-card:hover .s-workflow-number > span { transform: translate(2px, -2px); opacity: 0.9; }
+}
+
+/* Provenance labels in the UI face, not a monospace. */
+.s-case-provenance { font: 560 var(--t-2xs)/1.3 var(--font-ui); letter-spacing: 0.01em; }
+
+/* Cards carry a soft light that follows the pointer — the same light as the glass. */
+@media (hover: hover) {
+  :is(.s-case, .s-example) {
+    background-image: radial-gradient(260px circle at var(--gx, -300px) var(--gy, -300px), rgb(216 240 106 / 13%), transparent 70%);
+    transition: border-color var(--m-base) var(--m-ease), background-size 0s;
+  }
+  :root[data-resolved-theme="dark"] :is(.s-case, .s-example) {
+    background-image: radial-gradient(260px circle at var(--gx, -300px) var(--gy, -300px), rgb(216 240 106 / 7%), transparent 70%);
+  }
+}
+
+/* Focus that reads on glass and on dark. */
+:root[data-resolved-theme="dark"] :focus-visible { outline-color: var(--pencil); }
+
+@media print {
+  :is(.s-case, .s-example) { background-image: none !important; }
+}

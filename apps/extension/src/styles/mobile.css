@@ -1,0 +1,94 @@
+/*
+  Phones and touch screens.
+  Fixes found in a 375×812 audit of the deployed site:
+  - iOS zooms the page when a form field under 16px is focused → fields are 16px on phones.
+  - Many controls were 30px tall → touch targets reach 44px (40px for dense chips).
+  - Hover lifts stuck after a tap → hover motion only where a real pointer hovers.
+  - The menu could scroll the page behind it and had no way to tap out → a locked sheet
+    with a backdrop; the language and appearance controls share one tidy row.
+  - Report actions and progress steps wrapped unevenly → a 2-column action grid and
+    three aligned steps.
+*/
+
+/* ---------- Touch ---------- */
+.s-menu-backdrop { display: none; }
+@media (pointer: coarse) {
+  button, a, summary, [role="button"], [role="radio"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  :is(.s-primary, .s-secondary, .s-new-video, .s-menu-toggle, .s-pdf-button, .s-study-toolbar a, .s-study-toolbar button) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  :is(.s-citation > summary, .s-citation-more > summary) { min-height: 40px; padding-block: 8px; align-items: center; }
+  :is(.research-tabs button, .s-report-nav a, .s-original-controls button) { min-height: 44px; }
+  .s-evidence a, .s-specimen a, .k-decision a, .s-record-specimen a { display: inline-flex; align-items: center; min-height: 40px; }
+  .s-theme button { width: 40px; height: 40px; }
+  .s-cite { min-width: 28px; min-height: 28px; height: 28px; }
+}
+@media (hover: none) {
+  :is(.s-primary, .s-secondary, .s-new-video, .s-menu-toggle, .s-pdf-export .s-pdf-button, .s-study-toolbar a, .s-study-toolbar button):hover { transform: none; }
+  .s-case:hover, .s-workflow-card:hover { transform: none; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 860px) {
+  /* 16px minimum so iOS Safari does not zoom on focus. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: max(16px, 1em) !important; }
+
+  .s-header { padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+
+  /* Menu: a sheet under the header that holds the page still behind it. */
+  html.s-menu-open, html.s-menu-open body { overflow: hidden; overscroll-behavior: none; }
+  /* A real element (not a header pseudo: the header's blur would trap a fixed child), so a tap
+     meant to close the menu never reaches the page underneath. */
+  .s-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    z-index: 39;
+    background: rgb(20 32 25 / 30%);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    animation: s-fade var(--med) var(--ease-out) both;
+  }
+  :root[data-resolved-theme="dark"] .s-menu-backdrop { background: rgb(0 0 0 / 55%); }
+  .s-header nav {
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    border-radius: 0 0 20px 20px;
+  }
+  .s-header nav > a,
+  .s-header nav > button { grid-column: 1 / -1; }
+  .s-header nav .language-picker { margin: 12px 0 0; min-width: 0; }
+  .s-header nav .s-theme {
+    margin: 12px 0 0;
+    align-self: end;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-glass="lens"] .s-header nav .s-theme { backdrop-filter: none; }
+
+  /* Report actions: the brief first and full width, the rest side by side. */
+  .s-study-toolbar > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .s-study-toolbar > div > :is(a, button) { justify-content: center; min-height: 44px; }
+  .s-study-toolbar .s-pdf-export { grid-column: 1 / -1; order: -1; }
+  .s-study-toolbar .s-pdf-export .s-pdf-button { width: 100%; min-height: 48px; }
+}
+@media (max-width: 600px) {
+  .s-pipeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .s-pipeline li { min-width: 0; }
+
+  /* Dialogs become bottom sheets that respect the home indicator. */
+  .s-dialog:not(.is-quote) { padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+  .s-dialog.is-quote { width: calc(100vw - 20px); max-height: calc(100dvh - 24px); }
+
+  .gl-intro-skip { bottom: max(16px, env(safe-area-inset-bottom)); }
+}
