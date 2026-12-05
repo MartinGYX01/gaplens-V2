@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-10-25T02:41:51.048Z",
+  "environment": "本机网络（用户时区 Asia/Kuala_Lumpur；不是中国大陆网络）",
+  "scope": "9 个代表性平台、固定端点、单次只读测试。部分连接样例与竞品无关，不用于市场结论；不能推断全网、全部页面或大陆可用性。",
+  "results": [
+    {
+      "source": "App Store",
+      "tested_url": "https://apps.apple.com/us/app/todoist/id572688855",
+      "status": "live_import_passed",
+      "records": 50,
+      "coverage": "us 区最新一页评论，原文链接可能指向评论列表"
+    },
+    {
+      "source": "Bilibili",
+      "tested_url": "https://api.bilibili.com/x/v2/reply?type=1&oid=170001&pn=1",
+      "status": "blocked_or_unavailable",
+      "error": "没有可导入的原文记录；不会把空响应当作成功。"
+    },
+    {
+      "source": "GitHub",
+      "tested_url": "https://github.com/laurent22/joplin/issues",
+      "status": "live_import_passed",
+      "records": 19,
+      "coverage": "该仓库最近更新首批最多 30 条 Issues（排除 PR 后可能更少）；跳过 1 条空白或超长原文，未截断或修改原文"
+    },
+    {
+      "source": "Hacker News",
+      "tested_url": "https://news.ycombinator.com/item?id=8863",
+      "status": "live_import_passed",
+      "records": 20,
+      "coverage": "指定帖子最多 20 条第一层评论，未覆盖嵌套回复"
+    },
+    {
+      "source": "Reddit",
+      "tested_url": "https://www.reddit.com/r/Notion/new.json?limit=5",
+      "status": "blocked_or_unavailable",
+      "http_status": 403
+    },
+    {
+      "source": "Stack Exchange",
+      "tested_url": "https://api.stackexchange.com/2.3/questions?site=stackoverflow&tagged=javascript&pagesize=3&filter=withbody",
+      "status": "public_response_import_passed",
+      "records": 3,
+      "note": "一次公开响应解析测试；没有自动收集器，不承诺稳定接入。"
+    },
+    {
+      "source": "Xiaohongshu",
+      "tested_url": "https://www.xiaohongshu.com/explore",
+      "status": "blocked_or_unavailable",
+      "error": "fetch failed"
+    },
+    {
+      "source": "YouTube",
+      "tested_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "status": "key_missing",
+      "error": "YouTube comments require server YOUTUBE_API_KEY. Use the saved example or browser capture."
+    },
+    {
+      "source": "Zhihu",
+      "tested_url": "https://www.zhihu.com/",
+      "status": "blocked_or_unavailable",
+      "error": "fetch failed"
+    }
+  ]
+}

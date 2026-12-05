@@ -1,0 +1,49 @@
+[
+  {
+    "archive": "GapLens-redesign-source.zip",
+    "identical_count": 136,
+    "modified": [
+      "apps/extension/src/ReportOutline.tsx",
+      "apps/extension/src/CommentSpecimen.tsx",
+      "apps/extension/src/CreatorWorkbench.tsx",
+      "apps/extension/src/CompetitorResearch.tsx",
+      "apps/extension/src/styles/report.css",
+      "apps/extension/src/styles/home.css",
+      "apps/extension/src/StudioIllustration.tsx",
+      "apps/extension/src/ProductReport.tsx",
+      "apps/extension/src/CompetitionKit.tsx",
+      "apps/extension/src/SocialStudio.tsx",
+      "apps/extension/src/creator-export.ts",
+      "apps/extension/src/PlatformIntake.tsx",
+      "apps/extension/src/i18n/studio-zh.ts",
+      "apps/extension/src/research-export.ts",
+      "apps/extension/src/VideoComparison.tsx"
+    ],
+    "archive_only": []
+  },
+  {
+    "archive": "GapLens-redesign-source-2026-10-20.zip",
+    "identical_count": 131,
+    "modified": [
+      "packages/adapters/src/feedback-upload.ts",
+      "apps/extension/src/ReportOutline.tsx",
+      "apps/extension/src/ai-accounts.ts",
+      "apps/extension/src/CommentSpecimen.tsx",
+      "apps/extension/src/CreatorWorkbench.tsx",
+      "apps/extension/src/CompetitorResearch.tsx",
+      "apps/extension/src/styles/report.css",
+      "apps/extension/src/styles/home.css",
+      "apps/extension/src/StudioIllustration.tsx",
+      "apps/extension/src/ProductReport.tsx",
+      "apps/extension/src/CompetitionKit.tsx",
+      "apps/extension/src/AIModelPanel.tsx",
+      "apps/extension/src/SocialStudio.tsx",
+      "apps/extension/src/creator-export.ts",
+      "apps/extension/src/PlatformIntake.tsx",
+      "apps/extension/src/i18n/studio-zh.ts",
+      "apps/extension/src/research-export.ts",
+      "apps/extension/src/VideoComparison.tsx"
+    ],
+    "archive_only": []
+  }
+]
