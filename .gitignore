@@ -1,0 +1,21 @@
+node_modules/
+.wxt/
+.output/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+.gaplens/
+
+.wrangler/
+.dev.vars
+.dev.vars.*
+dist-portable/
+
+# Local audit artifacts and backups
+.backup/
+*.log
+*.pem
+*.key

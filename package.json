@@ -1,0 +1,37 @@
+{
+  "name": "gaplens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/core",
+    "packages/adapters",
+    "packages/shared/types"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --config apps/extension/vite.demo.config.ts",
+    "dev:manual": "npm run dev:manual -w @gaplens/extension",
+    "build": "npm run build:extension && npm run build:demo",
+    "prepare": "npm run prepare -w @gaplens/extension",
+    "typecheck": "npm run prepare && tsc --noEmit -p tsconfig.json && npm run typecheck -w @gaplens/extension",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build",
+    "zip": "npm run zip -w @gaplens/extension",
+    "dev:extension": "npm run dev -w @gaplens/extension",
+    "build:extension": "npm run build -w @gaplens/extension",
+    "build:demo": "vite build --config apps/extension/vite.demo.config.ts",
+    "preview": "vite preview --config apps/extension/vite.demo.config.ts",
+    "build:portable": "npm run build && npm run zip && node scripts/prepare-download.mjs && node scripts/build-portable.mjs ../GapLens-Demo"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "jsdom": "^27.0.0",
+    "rolldown": "1.2.12",
+    "typescript": "5.9.3",
+    "vitest": "5.0.3"
+  }
+}
