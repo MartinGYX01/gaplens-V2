@@ -1,0 +1,18 @@
+{
+  "name": "gaplens-redesign",
+  "main": "worker.ts",
+  "compatibility_date": "2026-10-22",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "PUBLIC_COLLECTION_GATE", "class_name": "PublicCollectionGate" }] },
+  "migrations": [{ "tag": "public-collection-v1", "new_sqlite_classes": ["PublicCollectionGate"] }],
+  "assets": {
+    "directory": "../apps/extension/.output/demo",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  }
+}

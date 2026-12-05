@@ -1,0 +1,18 @@
+// Separate preview site for the joint transcript + comment analysis. It does not replace any existing worker.
+// Deploy:  npm run build:demo && npx wrangler deploy -c deploy/wrangler.joint.jsonc
+// Secrets: npx wrangler secret put YOUTUBE_API_KEY -c deploy/wrangler.joint.jsonc
+//          (optional demo-device reader) YOUTUBE_RELAY_URL, YOUTUBE_RELAY_TOKEN
+{
+  "name": "gaplens-joint",
+  "main": "worker.ts",
+  "compatibility_date": "2026-10-22",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "PUBLIC_COLLECTION_GATE", "class_name": "PublicCollectionGate" }] },
+  "migrations": [{ "tag": "public-collection-v1", "new_sqlite_classes": ["PublicCollectionGate"] }],
+  "assets": {
+    "directory": "../apps/extension/.output/demo",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
