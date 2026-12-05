@@ -1,0 +1,6 @@
+import {it,expect,vi} from 'vitest';
+import {readerHealth} from '../backend/intelligence/reader-health';
+const url='https://reader.trycloudflare.com/';
+it('reports online only after an authenticated healthy response',async()=>{const fetcher=vi.fn().mockResolvedValue(Response.json({ready:true,service:'public-comments-only'}));expect(await readerHealth(url,'private',fetcher)).toBe('online');expect(fetcher).toHaveBeenCalledWith(url+'v1/health',expect.objectContaining({redirect:'manual',headers:{Authorization:'Bearer private'}}));});
+it('reports offline for dead tunnels, missing authentication, redirects, malformed data and timeouts',async()=>{for(const r of [new Response('',{status:530}),new Response('',{status:401}),new Response('',{status:302}),Response.json({ready:true}),new Response('invalid')])expect(await readerHealth(url,'private',vi.fn().mockResolvedValue(r))).toBe('offline');expect(await readerHealth(url,'private',vi.fn().mockRejectedValue(Error('timeout')))).toBe('offline');});
+it('rejects unsafe health targets without leaking the server credential',async()=>{for(const target of ['http://reader.trycloudflare.com/','https://trycloudflare.com.attacker.example/','https://reader.trycloudflare.com/?token=x']){const f=vi.fn();expect(await readerHealth(target,'private',f)).toBe('offline');expect(f).not.toHaveBeenCalled();}});
