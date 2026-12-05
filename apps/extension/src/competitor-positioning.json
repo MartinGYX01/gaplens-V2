@@ -1,0 +1,20 @@
+[
+  {
+    "name": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/learn/",
+    "en": "Free coding curriculum and projects.",
+    "zh": "免费的编程课程与项目练习。"
+  },
+  {
+    "name": "Scrimba",
+    "url": "https://scrimba.com/",
+    "en": "Interactive coding lessons and career-oriented paths.",
+    "zh": "交互式编程课程与职业学习路径。"
+  },
+  {
+    "name": "Frontend Mentor",
+    "url": "https://www.frontendmentor.io/",
+    "en": "Design-to-code challenges and a feedback community.",
+    "zh": "从设计稿到代码的挑战与反馈社区。"
+  }
+]

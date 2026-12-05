@@ -1,0 +1,189 @@
+{
+  "query": "tutorial hell",
+  "evidence": [
+    {
+      "id": "github-5883389664",
+      "source": "GitHub",
+      "text": "Python Basics Quiz: remove inaccurate output comments and correct printed-string answers",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/70996",
+      "author": "majestic-owl448",
+      "timestamp": "2026-10-16T11:30:18Z",
+      "kind": "issue"
+    },
+    {
+      "id": "github-5883377685",
+      "source": "GitHub",
+      "text": "Loops and Sequences Quiz: correct printed output and countable-noun wording",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/70995",
+      "author": "majestic-owl448",
+      "timestamp": "2026-10-16T11:29:21Z",
+      "kind": "issue"
+    },
+    {
+      "id": "github-5883369414",
+      "source": "GitHub",
+      "text": "Error Handling Quiz: correct terminology, identifier formatting, and intro capitalization",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/70994",
+      "author": "majestic-owl448",
+      "timestamp": "2026-10-16T11:28:42Z",
+      "kind": "issue"
+    },
+    {
+      "id": "github-3809144376",
+      "source": "GitHub",
+      "text": "Dependency Dashboard",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/65122",
+      "author": "renovate[bot]",
+      "timestamp": "2026-10-16T10:00:36Z",
+      "kind": "issue"
+    },
+    {
+      "id": "github-5634822075",
+      "source": "GitHub",
+      "text": "[Naomi's Sprint] Add Section Headers to 400-499 Word Lessons",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/70499",
+      "author": "majestic-owl448",
+      "timestamp": "2026-10-16T09:06:57Z",
+      "kind": "issue"
+    },
+    {
+      "id": "github-5510699671",
+      "source": "GitHub",
+      "text": "\"Build a Bookmark Manager App\" Example Project Not Working: `iframe` `sandbox` Missing `allow-same-origin` Flag",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/70200",
+      "author": "ShadyHBedda",
+      "timestamp": "2026-10-16T08:19:20Z",
+      "kind": "issue"
+    },
+    {
+      "id": "hn-8815965",
+      "source": "Hacker News",
+      "text": "Lack of tutorials... Learning the syntax&#x2F;features of the language should be part of documentation, not a tutorial. \"Hello World\" as the core&#x2F;intro example with nothing",
+      "url": "https://news.ycombinator.com/item?id=8815965",
+      "author": "phantom_oracle",
+      "timestamp": "2014-12-30T18:45:19Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-8780921",
+      "source": "Hacker News",
+      "text": "J2EE has a lot of moving parts, for better or worse. I totally agree that calling a framework tutorial Hello World sets the wrong expectation.",
+      "url": "https://news.ycombinator.com/item?id=8780921",
+      "author": "spacemanmatt",
+      "timestamp": "2014-12-21T20:54:51Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-7968807",
+      "source": "Hacker News",
+      "text": "Tool: Android Studio (Beta) https:&#x2F;&#x2F;developer.android.com&#x2F;sdk&#x2F;installing&#x2F;studio.html Then learn by examples, it's quite easy. Hello world: http:&#x2F;&#x2F;karanbalkar.com&#x2F;2013&#x2F;05&#x2F;tutorial-25-helloworld-applic... More samples: http:&#x2F;&#x2F;developer.android.com&#x2F;samples&#x2F;index.html For any error you get or doubt",
+      "url": "https://news.ycombinator.com/item?id=7968807",
+      "author": "tuxone",
+      "timestamp": "2014-07-01T01:58:39Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-638878",
+      "source": "Hacker News",
+      "text": "I'm looking deeply into solid frameworks for developing rich cross platform apps. So far this looks promising as well as Capuccino. The killer feature for",
+      "url": "https://news.ycombinator.com/item?id=638878",
+      "author": "huyng",
+      "timestamp": "2009-06-02T23:28:11Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-6211134",
+      "source": "Hacker News",
+      "text": "Not necessarily. I suppose the hello world tutorial shows hello world in Chinese mostly to show Unicode. And as for this link, this is just",
+      "url": "https://news.ycombinator.com/item?id=6211134",
+      "author": "siddhant",
+      "timestamp": "2013-08-14T12:43:44Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-5083349",
+      "source": "Hacker News",
+      "text": "Its actually a super fun excercise to do. I did that years ago with a browser game that showed images on login, some years ago.",
+      "url": "https://news.ycombinator.com/item?id=5083349",
+      "author": "buster",
+      "timestamp": "2013-01-19T13:45:59Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-49500537",
+      "source": "Hacker News",
+      "text": "This has happened to me with Rust. I read the book, did the interactive tutorials and then started on a small project and couldn’t really",
+      "url": "https://news.ycombinator.com/item?id=49500537",
+      "author": "Mabusto",
+      "timestamp": "2026-08-30T17:08:28Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-49499521",
+      "source": "Hacker News",
+      "text": "There was a well known phenomenon people called ‘tutorial hell’ where when learning to program you could understand all the code from tutorials, but when",
+      "url": "https://news.ycombinator.com/item?id=49499521",
+      "author": "yoyohello13",
+      "timestamp": "2026-08-30T15:25:59Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-48785277",
+      "source": "Hacker News",
+      "text": "reminds me of \"tutorial hell\"",
+      "url": "https://news.ycombinator.com/item?id=48785277",
+      "author": "molybd3num",
+      "timestamp": "2026-07-04T13:30:54Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-47998296",
+      "source": "Hacker News",
+      "text": "Thank you so much for the wonderful advice! It's so refreshing to see humans act and be human-- helping each other despite not knowing each",
+      "url": "https://news.ycombinator.com/item?id=47998296",
+      "author": "eager_learner",
+      "timestamp": "2026-05-03T16:02:26Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-47844759",
+      "source": "Hacker News",
+      "text": "Sorry, I am pasting my old comment which is written 10months ago. https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=44177446#44184036 I want to share my experience about my journey of programming. When",
+      "url": "https://news.ycombinator.com/item?id=47844759",
+      "author": "pillars",
+      "timestamp": "2026-04-21T05:10:00Z",
+      "kind": "discussion"
+    },
+    {
+      "id": "hn-47590639",
+      "source": "Hacker News",
+      "text": "Great article! Needless gendering absolutely hinders innnovation, in game design and elsewhere. (Not to mention the unfairness, oppression, and general absurdity). Slightly unrelated, but the",
+      "url": "https://news.ycombinator.com/item?id=47590639",
+      "author": "Silamoth",
+      "timestamp": "2026-03-31T17:23:12Z",
+      "kind": "discussion"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "freeCodeCamp",
+      "source_url": "https://github.com/freeCodeCamp/freeCodeCamp",
+      "positioning": "Verified repository mapping. Open issues describe reported requests, not a complete product audit.",
+      "status": "published"
+    }
+  ],
+  "coverage": [
+    {
+      "source": "GitHub · freeCodeCamp",
+      "status": "collected",
+      "count": 6
+    },
+    {
+      "source": "Hacker News",
+      "status": "collected",
+      "count": 12
+    }
+  ],
+  "fetched_at": "2026-10-16T11:30:43.343Z",
+  "mode": "snapshot"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "mU6anWqZJcc",
+    "topic": "web",
+    "url": "https://www.youtube.com/watch?v=mU6anWqZJcc",
+    "title": "Learn HTML5 and CSS3 From Scratch - Full Course",
+    "creator": "freeCodeCamp.org",
+    "thumbnail": "https://i.ytimg.com/vi/mU6anWqZJcc/hqdefault.jpg",
+    "verified_at": "2026-10-16T11:31:56.212Z"
+  },
+  {
+    "id": "nLRL_NcnK-4",
+    "topic": "python",
+    "url": "https://www.youtube.com/watch?v=nLRL_NcnK-4",
+    "title": "Harvard CS50’s Introduction to Programming with Python – Full University Course",
+    "creator": "freeCodeCamp.org",
+    "thumbnail": "https://i.ytimg.com/vi/nLRL_NcnK-4/hqdefault.jpg",
+    "verified_at": "2026-10-16T11:31:56.217Z"
+  },
+  {
+    "id": "rfscVS0vtbw",
+    "topic": "python",
+    "url": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+    "title": "Learn Python - Full Course for Beginners [Tutorial]",
+    "creator": "freeCodeCamp.org",
+    "thumbnail": "https://i.ytimg.com/vi/rfscVS0vtbw/hqdefault.jpg",
+    "verified_at": "2026-10-16T11:31:56.220Z"
+  },
+  {
+    "id": "XKHEtdqhLK8",
+    "topic": "python",
+    "url": "https://www.youtube.com/watch?v=XKHEtdqhLK8",
+    "title": "Python Full Course for free 🐍",
+    "creator": "Bro Code",
+    "thumbnail": "https://i.ytimg.com/vi/XKHEtdqhLK8/hqdefault.jpg",
+    "verified_at": "2026-10-16T11:31:56.246Z"
+  },
+  {
+    "id": "kUMe1FH4CHE",
+    "topic": "web",
+    "url": "https://www.youtube.com/watch?v=kUMe1FH4CHE",
+    "title": "Learn HTML – Full Tutorial for Beginners",
+    "creator": "freeCodeCamp.org",
+    "thumbnail": "https://i.ytimg.com/vi/kUMe1FH4CHE/hqdefault.jpg",
+    "verified_at": "2026-10-16T11:39:05.754Z"
+  },
+  {
+    "id": "1Rs2ND1ryYc",
+    "topic": "web",
+    "url": "https://www.youtube.com/watch?v=1Rs2ND1ryYc",
+    "title": "CSS Tutorial - Zero to Hero (Complete Course)",
+    "creator": "freeCodeCamp.org",
+    "thumbnail": "https://i.ytimg.com/vi/1Rs2ND1ryYc/hqdefault.jpg",
+    "verified_at": "2026-10-16T11:39:05.912Z"
+  },
+  {
+    "id": "Jf75I9LKhvg",
+    "topic": "cooking",
+    "url": "https://www.youtube.com/watch?v=Jf75I9LKhvg",
+    "title": "How To Cook The Perfect Rice | Gordon Ramsay",
+    "creator": "Gordon Ramsay",
+    "thumbnail": "https://i.ytimg.com/vi/Jf75I9LKhvg/hqdefault.jpg",
+    "verified_at": "2026-10-16T11:53:05.075Z"
+  },
+  {
+    "id": "ZJy1ajvMU1k",
+    "topic": "cooking",
+    "url": "https://www.youtube.com/watch?v=ZJy1ajvMU1k",
+    "title": "How To Master 5 Basic Cooking Skills | Gordon Ramsay",
+    "creator": "Gordon Ramsay",
+    "thumbnail": "https://i.ytimg.com/vi/ZJy1ajvMU1k/hqdefault.jpg",
+    "verified_at": "2026-10-16T11:53:05.135Z"
+  }
+]
