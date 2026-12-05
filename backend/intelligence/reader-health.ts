@@ -1,0 +1,3 @@
+export async function readerHealth(endpoint:string,token:string,fetcher:typeof fetch=fetch):Promise<'online'|'offline'>{
+ try{const u=new URL(endpoint);if(u.protocol!=='https:'||!u.hostname.endsWith('.trycloudflare.com')||u.pathname!=='/'||u.port||u.username||u.password||u.search||u.hash||!token)return'offline';const r=await fetcher(u.origin+'/v1/health',{headers:{Authorization:'Bearer '+token},redirect:'manual',signal:AbortSignal.timeout(2500)});if(!r.ok){await r.body?.cancel();return'offline';}const data=await r.json() as any;return data?.ready===true&&data?.service==='public-comments-only'?'online':'offline';}catch{return'offline';}
+}
